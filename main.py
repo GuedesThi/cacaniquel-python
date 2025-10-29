@@ -29,6 +29,27 @@ def animacao():
         # Para o programa por 1 milissegundo para ver lentamente a animação
         time.sleep(0.1)
 
-    print(f' {opcoes_roleta[random_x]} | {opcoes_roleta[random_y]} | {opcoes_roleta[random_z]} ')
+def resultado_final():
+    valor_um = 3
+    valor_dois = 5
+    valor_tres = 8
+    chance_atual = random.randrange(1, 10, 1)
+
+    if chance_atual == valor_um or chance_atual == valor_dois or chance_atual == valor_tres:
+        emoji_escolhido = random.randrange(0, len(opcoes_roleta) - 1, 1)
+        print(f' {opcoes_roleta[emoji_escolhido]} | {opcoes_roleta[emoji_escolhido]} | {opcoes_roleta[emoji_escolhido]} ')
+        print('\nParabéns, você ganhou!!!')
+    else:
+        # Gera valores aleatórios entre 0-7 para pegar os emojis
+        random_x = random.randrange(0, len(opcoes_roleta) - 1, 1)
+        random_y = random.randrange(0, len(opcoes_roleta) - 1, 1)
+        random_z = random.randrange(0, len(opcoes_roleta) - 1, 1)
+
+        # Garante que não vai sair três iguais
+        while (random_x == random_y and random_y == random_z):
+            random_z = random.randrange(0, len(opcoes_roleta) - 1, 1)
+        print(f' {opcoes_roleta[random_x]} | {opcoes_roleta[random_y]} | {opcoes_roleta[random_z]} ')
+        print('\nNão foi dessa vez. TENTE DE NOVO!!')
 
 animacao()
+resultado_final()
